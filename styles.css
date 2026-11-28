@@ -113,3 +113,6 @@ footer a { color: var(--muted); }
 .article ul { padding-left: 22px; }
 .article li { margin: 6px 0; }
 .back { display: inline-block; margin: 28px 0 0; color: var(--muted); }
+footer .maker { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+footer .maker:hover { color: var(--text); }
+footer .maker img { display: block; }
