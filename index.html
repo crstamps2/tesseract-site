@@ -8,14 +8,19 @@
   <meta property="og:title" content="Tesseract Launcher" />
   <meta property="og:description" content="A fast, private, Pixel-style home screen for Android." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://tesseract.sawnee.works/assets/og-image.png" />
+  <meta property="og:url" content="https://tesseract.sawnee.works/" />
+  <meta property="og:image" content="https://tesseract.sawnee.works/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tesseract Launcher on two Android phones: the home screen and the app drawer" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <nav class="nav">
-    <div class="brand"><img class="logo" src="/assets/icon.png" alt="" width="28" height="28" /> Tesseract</div>
+    <div class="brand"><img class="logo" src="/assets/icon-192.png" alt="" width="28" height="28" /> Tesseract</div>
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="/privacy/">Privacy</a>
@@ -23,34 +28,44 @@
   </nav>
 
   <header class="hero wrap">
-    <img class="hero-logo" src="/assets/icon.png" alt="Tesseract Launcher logo" width="96" height="96" />
-    <h1>Tesseract</h1>
-    <p class="tagline">A fast, private home screen for Android.</p>
-    <p class="lead">
-      A Pixel-style launcher with app folders, Android&nbsp;15 private space,
-      notification dots, and anonymous Kagi search — with no trackers, no ads,
-      and nothing sent to a server.
-    </p>
-    <span class="badge"><span class="dot"></span> Coming soon to Google Play</span>
+    <div class="hero-copy">
+      <img class="hero-logo" src="assets/icon-192.png" alt="Tesseract Launcher logo" width="96" height="96" />
+      <h1>Tesseract</h1>
+      <p class="tagline">A fast, private home screen for Android.</p>
+      <p class="lead">
+        A Pixel-style launcher with app folders, Android&nbsp;15 private space,
+        notification dots, and anonymous Kagi search — with no trackers, no ads,
+        and nothing sent to a server.
+      </p>
+      <span class="badge"><span class="dot"></span> Coming soon to Google Play</span>
+    </div>
+    <div class="hero-shot">
+      <div class="phone"><img src="assets/shots/home-480.webp" srcset="assets/shots/home-480.webp 480w, assets/shots/home-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="Tesseract home screen with a clock widget, search bar, and an app folder in the dock" fetchpriority="high" decoding="async" /></div>
+    </div>
   </header>
 
-  <section class="shots wrap">
-    <figure>
-      <img src="assets/screenshot-home.webp" width="540" height="1205" alt="Tesseract home screen with widgets, a search bar, and an app folder" loading="lazy" />
-      <figcaption>Widgets, search &amp; folders</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/screenshot-folder.webp" width="540" height="1205" alt="An open app folder in Tesseract" loading="lazy" />
-      <figcaption>Tap to open a folder</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/screenshot-drawer.webp" width="540" height="1205" alt="The searchable Tesseract app drawer" loading="lazy" />
-      <figcaption>Searchable app drawer</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/screenshot-settings.webp" width="540" height="1205" alt="Tesseract settings showing anonymous Kagi search" loading="lazy" />
-      <figcaption>Anonymous Kagi search</figcaption>
-    </figure>
+  <section class="tour wrap" aria-label="A look at Tesseract">
+    <div class="tour-row">
+      <div class="phone"><img src="assets/shots/folder-480.webp" srcset="assets/shots/folder-480.webp 480w, assets/shots/folder-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="An open app folder in Tesseract" loading="lazy" decoding="async" /></div>
+      <div class="tour-copy">
+        <h2>Folders that stay tidy</h2>
+        <p>Drag one app onto another to make a folder. Tap to open it, reorder what's inside, or drag an app back out onto the home screen.</p>
+      </div>
+    </div>
+    <div class="tour-row">
+      <div class="phone"><img src="assets/shots/drawer-480.webp" srcset="assets/shots/drawer-480.webp 480w, assets/shots/drawer-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="The searchable Tesseract app drawer" loading="lazy" decoding="async" /></div>
+      <div class="tour-copy">
+        <h2>Every app, one swipe away</h2>
+        <p>Swipe up for an alphabetical app drawer with search at the top. Type a few letters and launch.</p>
+      </div>
+    </div>
+    <div class="tour-row">
+      <div class="phone"><img src="assets/shots/settings-480.webp" srcset="assets/shots/settings-480.webp 480w, assets/shots/settings-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="Tesseract settings showing anonymous Kagi search" loading="lazy" decoding="async" /></div>
+      <div class="tour-copy">
+        <h2>Search without being tracked</h2>
+        <p>Kagi is built in, with Privacy Pass so your searches can be unlinked from your account. No trackers, no ads, nothing sent to us.</p>
+      </div>
+    </div>
   </section>
 
   <main class="wrap" id="features">

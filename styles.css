@@ -17,6 +17,7 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
 
 body {
   margin: 0;
@@ -43,10 +44,14 @@ a:hover { text-decoration: underline; }
 .nav-links a { color: var(--muted); margin-left: 22px; font-size: 15px; }
 
 /* Hero */
-.hero { text-align: center; padding: 72px 0 40px; }
+.hero {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 56px; padding: 56px 24px 24px;
+}
+.hero-copy { text-align: left; }
 .hero-logo {
   width: 96px; height: 96px; border-radius: 24px; display: block;
-  margin: 0 auto 22px; box-shadow: 0 16px 44px rgba(0,0,0,0.55);
+  margin: 0 0 22px; box-shadow: 0 16px 44px rgba(0,0,0,0.55);
 }
 .hero h1 {
   font-size: clamp(40px, 8vw, 68px); margin: 0 0 12px; letter-spacing: -0.02em;
@@ -54,7 +59,15 @@ a:hover { text-decoration: underline; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero .tagline { font-size: clamp(18px, 3vw, 22px); color: var(--text); margin: 0 0 16px; }
-.hero p.lead { color: var(--muted); max-width: 620px; margin: 0 auto 28px; font-size: 17px; }
+.hero p.lead { color: var(--muted); max-width: 520px; margin: 0 0 28px; font-size: 17px; }
+.hero-shot { position: relative; isolation: isolate; }
+.hero-shot::before {
+  content: ""; position: absolute; inset: -12% -30%; z-index: -1;
+  background:
+    radial-gradient(closest-side, rgba(139,124,255,0.30), transparent 70%),
+    radial-gradient(closest-side at 70% 80%, rgba(94,234,212,0.16), transparent 70%);
+  filter: blur(8px);
+}
 
 .badge {
   display: inline-flex; align-items: center; gap: 8px;
@@ -64,18 +77,44 @@ a:hover { text-decoration: underline; }
 }
 .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
 
-/* Screenshots */
-.shots {
-  display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;
-  padding: 32px 0 8px;
+/* Phone frame — drawn in CSS so the images stay plain screenshots
+   (rebuild them with marketing/build.py). */
+.phone {
+  position: relative; width: 270px; max-width: 62vw;
+  padding: 9px; border-radius: 42px;
+  background: #1b1d24; border: 1px solid #3a3e4c;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.04);
 }
-.shots figure { margin: 0; text-align: center; }
-.shots img {
-  width: 200px; height: auto; max-width: 60vw; border-radius: 26px;
-  border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-  display: block;
+.phone::after {
+  content: ""; position: absolute; top: 20px; left: 50%;
+  width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
 }
-.shots figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.phone img {
+  display: block; width: 100%; height: auto; border-radius: 33px;
+  background: #000;
+}
+
+/* Tour: one framed shot per feature, alternating sides */
+.tour { padding: 40px 24px 0; }
+.tour-row {
+  display: grid; grid-template-columns: auto 1fr; align-items: center;
+  gap: 64px; padding: 40px 0;
+}
+.tour-row:nth-child(even) .phone { order: 2; }
+.tour-copy h2 { font-size: clamp(24px, 4vw, 32px); margin: 0 0 12px; letter-spacing: -0.01em; }
+.tour-copy p { color: var(--muted); font-size: 17px; margin: 0; max-width: 460px; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; text-align: center; }
+  .hero-copy { text-align: center; }
+  .hero-logo { margin: 0 auto 22px; }
+  .hero p.lead { margin: 0 auto 28px; }
+  .hero-shot, .tour-row .phone { justify-self: center; }
+  .tour-row { grid-template-columns: 1fr; gap: 28px; text-align: center; padding: 28px 0; }
+  .tour-row:nth-child(even) .phone { order: 0; }
+  .tour-copy p { margin: 0 auto; }
+}
 
 /* Features */
 .section-title { text-align: center; font-size: 28px; margin: 64px 0 8px; }
