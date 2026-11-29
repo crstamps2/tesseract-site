@@ -9,7 +9,9 @@ requests (no external fonts, analytics, or CDNs).
 index.html          landing page
 privacy/index.html  privacy policy  ->  https://tesseract.sawnee.works/privacy/
 styles.css          shared styles
-assets/             screenshots (replace the placeholders with polished shots)
+assets/             icon, logo, social card (og-image.jpg)
+assets/shots/       app screenshots, built by marketing/build.py
+marketing/screens/  raw phone screenshots (the source for assets/shots/)
 CNAME               custom domain for GitHub Pages
 ```
 
@@ -42,4 +44,12 @@ https://tesseract.sawnee.works/privacy/
 ## To update
 
 Edit the HTML and push — GitHub Pages redeploys on every push to `main`.
-Replace `assets/screenshot-*.png` with final marketing screenshots when ready.
+### App images
+
+1. Drop full-size phone screenshots in `marketing/screens/`, named for the
+   shot (`home.png`, `folder.png`, `drawer.png`, ...).
+2. Run `python3 marketing/build.py` (needs Pillow). It writes 480px and 960px
+   WebPs to `assets/shots/` and rebuilds the 1200x630 social card
+   `assets/og-image.jpg` from the home and drawer shots.
+3. The phone frame is CSS (`.phone` in `styles.css`), so the images stay plain
+   screenshots. A new feature row in `index.html` is one `.tour-row` block.
