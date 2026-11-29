@@ -11,7 +11,7 @@ It writes, for every screenshot:
     assets/shots/<name>-480.webp   (phone frame on the page, 1x)
     assets/shots/<name>-960.webp   (2x / high-DPI screens)
 and the link-preview card for social sharing:
-    assets/og-image.jpg            (1200x630, uses home + drawer if present)
+    assets/og-image.jpg            (1200x630, drawer behind home-sunset or home)
 plus, for posts and the Play listing (not served by the page):
     marketing/out/<name>-framed.png  (screenshot in a phone frame)
 
@@ -199,7 +199,9 @@ def og_image(files):
     g.ellipse((860, 260, 1260, 700), fill=ACCENT_2 + (40,))
     c.alpha_composite(glow.filter(ImageFilter.GaussianBlur(110)))
 
-    order = [n for n in ("drawer", "home") if n in files] or list(files)[:2]
+    back = next((n for n in ("drawer",) if n in files), None)
+    front = next((n for n in ("home-sunset", "home") if n in files), None)
+    order = [n for n in (back, front) if n] or list(files)[:2]
     shots = [Image.open(files[n]) for n in order]
     if len(shots) == 2:
         back = framed_phone(shots[0], 250)
