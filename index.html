@@ -40,30 +40,41 @@
       <span class="badge"><span class="dot"></span> Coming soon to Google Play</span>
     </div>
     <div class="hero-shot">
-      <div class="phone"><img src="assets/shots/home-480.webp" srcset="assets/shots/home-480.webp 480w, assets/shots/home-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="Tesseract home screen with a clock widget, search bar, and an app folder in the dock" fetchpriority="high" decoding="async" /></div>
+      <div class="phone"><img src="assets/shots/home-480.webp" srcset="assets/shots/home-480.webp 480w, assets/shots/home-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="Tesseract home screen with a clock, date widget, search bar, and an app folder in the dock" fetchpriority="high" decoding="async" /></div>
     </div>
   </header>
 
   <section class="tour wrap" aria-label="A look at Tesseract">
     <div class="tour-row">
-      <div class="phone"><img src="assets/shots/folder-480.webp" srcset="assets/shots/folder-480.webp 480w, assets/shots/folder-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="An open app folder in Tesseract" loading="lazy" decoding="async" /></div>
+      <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="assets/shots/folder-poster-480.webp" width="480" height="1070" aria-label="An app folder opening and closing on the Tesseract home screen"><source src="assets/shots/folder.webm" type="video/webm" /><source src="assets/shots/folder.mp4" type="video/mp4" /></video></div>
       <div class="tour-copy">
         <h2>Folders that stay tidy</h2>
         <p>Drag one app onto another to make a folder. Tap to open it, reorder what's inside, or drag an app back out onto the home screen.</p>
       </div>
     </div>
     <div class="tour-row">
-      <div class="phone"><img src="assets/shots/drawer-480.webp" srcset="assets/shots/drawer-480.webp 480w, assets/shots/drawer-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="The searchable Tesseract app drawer" loading="lazy" decoding="async" /></div>
+      <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="assets/shots/drawer-poster-480.webp" width="480" height="1070" aria-label="Opening the Tesseract app drawer and searching for apps"><source src="assets/shots/drawer.webm" type="video/webm" /><source src="assets/shots/drawer.mp4" type="video/mp4" /></video></div>
       <div class="tour-copy">
         <h2>Every app, one swipe away</h2>
-        <p>Swipe up for an alphabetical app drawer with search at the top. Type a few letters and launch.</p>
+        <p>Swipe up for an alphabetical app drawer with search at the top. Type a couple of letters and launch.</p>
       </div>
     </div>
     <div class="tour-row">
-      <div class="phone"><img src="assets/shots/settings-480.webp" srcset="assets/shots/settings-480.webp 480w, assets/shots/settings-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="Tesseract settings showing anonymous Kagi search" loading="lazy" decoding="async" /></div>
+      <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="assets/shots/shortcuts-poster-480.webp" width="480" height="1070" aria-label="Long-pressing Maps on the Tesseract home screen to show its shortcuts"><source src="assets/shots/shortcuts.webm" type="video/webm" /><source src="assets/shots/shortcuts.mp4" type="video/mp4" /></video></div>
       <div class="tour-copy">
-        <h2>Search without being tracked</h2>
-        <p>Kagi is built in, with Privacy Pass so your searches can be unlinked from your account. No trackers and no ads.</p>
+        <h2>Shortcuts on a long press</h2>
+        <p>Long-press any app to jump straight to what you need, like directions home or to work in Maps.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="tour-copy">
+        <h2>Looks right on any wallpaper</h2>
+        <p>Labels, widgets and the search bar adapt to whatever you put behind them.</p>
+      </div>
+      <div class="trio-phones">
+        <div class="phone"><img src="assets/shots/home-teal-480.webp" srcset="assets/shots/home-teal-480.webp 480w, assets/shots/home-teal-960.webp 960w" sizes="(max-width: 720px) 30vw, 220px" width="480" height="1071" alt="Tesseract home screen on a teal wallpaper" loading="lazy" decoding="async" /></div>
+        <div class="phone"><img src="assets/shots/home-480.webp" srcset="assets/shots/home-480.webp 480w, assets/shots/home-960.webp 960w" sizes="(max-width: 720px) 30vw, 220px" width="480" height="1071" alt="Tesseract home screen on a violet wallpaper" loading="lazy" decoding="async" /></div>
+        <div class="phone"><img src="assets/shots/home-sunset-480.webp" srcset="assets/shots/home-sunset-480.webp 480w, assets/shots/home-sunset-960.webp 960w" sizes="(max-width: 720px) 30vw, 220px" width="480" height="1071" alt="Tesseract home screen on a sunset wallpaper" loading="lazy" decoding="async" /></div>
       </div>
     </div>
   </section>
@@ -112,5 +123,13 @@
       <span>No trackers · No ads · <a href="/privacy/">Privacy policy</a></span>
     </div>
   </footer>
+  <script>
+    // Respect reduced-motion: show the first frame instead of looping.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("video[autoplay]").forEach(function (v) {
+        v.removeAttribute("autoplay"); v.pause();
+      });
+    }
+  </script>
 </body>
 </html>

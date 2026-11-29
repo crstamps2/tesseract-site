@@ -157,5 +157,24 @@ footer .maker:hover { color: var(--text); }
 footer .maker img { display: block; }
 .phone video {
   display: block; width: 100%; height: auto; border-radius: 33px;
-  background: #000; aspect-ratio: 480 / 1071; object-fit: cover;
+  background: #000; aspect-ratio: 480 / 1070; object-fit: cover;
+}
+
+/* Three wallpapers side by side */
+.trio { text-align: center; padding: 48px 0 8px; }
+.trio .tour-copy p { margin: 0 auto; }
+.trio-phones {
+  display: flex; justify-content: center; align-items: flex-end;
+  gap: 24px; margin-top: 36px;
+}
+.trio-phones .phone { width: 220px; max-width: 30vw; padding: 7px; border-radius: 34px; }
+.trio-phones .phone img { border-radius: 27px; }
+.trio-phones .phone::after { top: 15px; width: 8px; height: 8px; margin-left: -4px; }
+.trio-phones .phone:nth-child(2) { width: 240px; transform: translateY(-16px); }
+@media (max-width: 720px) {
+  .trio-phones { gap: 10px; }
+  .trio-phones .phone { padding: 4px; border-radius: 22px; }
+  .trio-phones .phone img { border-radius: 18px; }
+  .trio-phones .phone::after { top: 9px; width: 5px; height: 5px; margin-left: -2.5px; }
+  .trio-phones .phone:nth-child(2) { width: 30vw; transform: translateY(-10px); }
 }
