@@ -12,6 +12,14 @@ It writes, for every screenshot:
     assets/shots/<name>-960.webp   (2x / high-DPI screens)
 and the link-preview card for social sharing:
     assets/og-image.jpg            (1200x630, uses home + drawer if present)
+plus, for posts and the Play listing (not served by the page):
+    marketing/out/<name>-framed.png  (screenshot in a phone frame)
+
+Screen recordings (marketing/screens/<name>.mp4, e.g. from adb screenrecord)
+become, if ffmpeg is installed:
+    assets/shots/<name>.mp4 + .webm  (muted loop for the page, 480px wide)
+    assets/shots/<name>-poster-480.webp
+    marketing/out/<name>-framed.gif  (framed GIF for social posts)
 
 The page draws the phone frame in CSS (styles.css .phone), so the images
 stay plain screenshots and swapping one in is just a rebuild.
@@ -20,7 +28,10 @@ Needs Pillow (pip install pillow). The og card uses the Inter font if it can
 find it, then falls back to any bold sans the system has.
 """
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -62,12 +73,73 @@ def font(kind, size):
     return ImageFont.load_default(size)
 
 
-def sources():
+MARKETING_OUT = ROOT / "marketing" / "out"
+
+
+def sources(exts=(".png", ".webp", ".jpg", ".jpeg")):
     files = {}
     for p in sorted(SRC.iterdir()):
-        if p.suffix.lower() in (".png", ".webp", ".jpg", ".jpeg"):
+        if p.suffix.lower() in exts:
             files[p.stem] = p
     return files
+
+
+def run(*args):
+    subprocess.run(args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+
+def framed_stills(files):
+    MARKETING_OUT.mkdir(parents=True, exist_ok=True)
+    for name, path in files.items():
+        phone = framed_phone(Image.open(path), 720)
+        pad = 60
+        c = Image.new("RGBA", (phone.width + 2 * pad, phone.height + 2 * pad), BG + (255,))
+        drop_shadow(c, phone, (pad, pad - 10), blur=24, offset=14)
+        out = MARKETING_OUT / f"{name}-framed.png"
+        c.convert("RGB").save(out, optimize=True)
+        print(f"  {out.relative_to(ROOT)}  {c.width}x{c.height}")
+
+
+def recordings(videos):
+    if not videos:
+        return
+    if not shutil.which("ffmpeg"):
+        print("  skipped screen recordings: ffmpeg not installed")
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    MARKETING_OUT.mkdir(parents=True, exist_ok=True)
+    scale = "scale=480:-2:flags=lanczos,fps=30"
+    for name, path in videos.items():
+        mp4, webm = OUT / f"{name}.mp4", OUT / f"{name}.webm"
+        run("ffmpeg", "-y", "-i", str(path), "-an", "-vf", scale, "-c:v", "libx264",
+            "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart", str(mp4))
+        run("ffmpeg", "-y", "-i", str(path), "-an", "-vf", scale, "-c:v", "libvpx-vp9",
+            "-b:v", "0", "-crf", "38", "-row-mt", "1", str(webm))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run("ffmpeg", "-y", "-i", str(path), "-vf", "fps=12,scale=360:-2:flags=lanczos",
+                str(tmp / "f%04d.png"))
+            frames = sorted(tmp.glob("f*.png"))
+            if not frames:
+                continue
+            first = Image.open(frames[0]).convert("RGB")
+            poster = OUT / f"{name}-poster-480.webp"
+            first.resize((480, round(first.height * 480 / first.width)), Image.LANCZOS) \
+                .save(poster, "WEBP", quality=80, method=6)
+            pad = 24
+            for f in frames:
+                phone = framed_phone(Image.open(f), 360)
+                c = Image.new("RGBA", (phone.width + 2 * pad, phone.height + 2 * pad), BG + (255,))
+                c.alpha_composite(phone, (pad, pad))
+                c.convert("RGB").save(tmp / ("g" + f.name[1:]))
+            gif = MARKETING_OUT / f"{name}-framed.gif"
+            run("ffmpeg", "-y", "-framerate", "12", "-i", str(tmp / "g%04d.png"),
+                "-vf", "split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];"
+                       "[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle",
+                "-loop", "0", str(gif))
+        for f in (mp4, webm, poster, gif):
+            print(f"  {f.relative_to(ROOT)}  {f.stat().st_size // 1024} KB")
 
 
 def page_images(files):
@@ -164,12 +236,17 @@ def og_image(files):
 
 def main():
     files = sources()
-    if not files:
+    videos = sources((".mp4", ".mov", ".webm"))
+    if not files and not videos:
         sys.exit(f"No screenshots in {SRC}")
     print("Page images:")
     page_images(files)
     print("Social card:")
     og_image(files)
+    print("Framed stills:")
+    framed_stills(files)
+    print("Screen recordings:")
+    recordings(videos)
 
 
 if __name__ == "__main__":

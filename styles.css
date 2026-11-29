@@ -155,3 +155,7 @@ footer a { color: var(--muted); }
 footer .maker { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 footer .maker:hover { color: var(--text); }
 footer .maker img { display: block; }
+.phone video {
+  display: block; width: 100%; height: auto; border-radius: 33px;
+  background: #000; aspect-ratio: 480 / 1071; object-fit: cover;
+}
