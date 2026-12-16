@@ -8,6 +8,9 @@ requests (no external fonts, analytics, or CDNs).
 ```
 index.html          landing page
 privacy/index.html  privacy policy  ->  https://tesseract.sawnee.works/privacy/
+terms/index.html    terms of service -> https://tesseract.sawnee.works/terms/
+sitemap.xml         page list for search engines (update when adding a page)
+robots.txt          points crawlers at the sitemap
 styles.css          shared styles
 assets/             icon, logo, social card (og-image.jpg)
 assets/shots/       app screenshots, built by marketing/build.py
