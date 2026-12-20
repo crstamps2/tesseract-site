@@ -1,0 +1,30 @@
+# Tesseract Launcher
+
+> Tesseract Launcher is a fast, private, Pixel-style home screen (launcher) app for Android 12 and later, made by Sawnee Works LLC. It has no servers of its own, no analytics, no ads and no trackers; everything it stores stays on the device. It is a paid app, coming soon to Google Play. It is not related to the Tesseract OCR engine.
+
+Key facts:
+
+- Platform: Android 12 or later (private space support needs Android 15+)
+- Category: home screen launcher
+- Publisher: Sawnee Works LLC (https://sawnee.works), contact@sawneeworks.com
+- Current version: 1.1.5
+- Distribution: Google Play (coming soon)
+- Data collection: none. Layout, folders and settings are stored only on the device. Searches go directly to the search engine the user picks (Google, DuckDuckGo, Brave Search or Kagi). Optional notification dots read notifications on-device without storing or sending them.
+
+Features:
+
+- Pixel-style home screen with an adaptive 5-column grid and up to 15 home screens
+- App folders, made by dragging one app onto another
+- Alphabetical swipe-up app drawer with search
+- Android 15 private space: reveal or hide it from the drawer, unlocked by the system
+- Anonymous Kagi search using Privacy Pass tokens
+- Notification dots, home-screen widgets and app shortcuts on long press
+- Backup and restore of the whole home screen setup
+
+To make it the default home screen: Android Settings → Apps → Default apps → Home app → Tesseract Launcher.
+
+## Pages
+
+- [Home](https://tesseract.sawnee.works/): overview, features and FAQ
+- [Privacy policy](https://tesseract.sawnee.works/privacy/): what the app does and does not do with your information
+- [Terms of service](https://tesseract.sawnee.works/terms/): license, Google Play purchases and refunds, support

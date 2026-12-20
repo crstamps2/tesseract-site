@@ -239,3 +239,12 @@ footer .maker img { display: block; }
   .trio-phones .phone::after { top: 9px; width: 5px; height: 5px; margin-left: -2.5px; }
   .trio-phones .phone:nth-child(2) { width: 30vw; transform: translateY(-10px); }
 }
+
+/* FAQ */
+.faq-list { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 22px;
+}
+.faq summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+.faq details p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }

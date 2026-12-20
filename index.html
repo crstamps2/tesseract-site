@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tesseract — a fast, private home screen for Android</title>
-  <meta name="description" content="Tesseract is a Pixel-style Android launcher with app folders, private space support, notification dots, and anonymous Kagi search. No trackers, no ads." />
+  <title>Tesseract Launcher — a fast, private home screen for Android</title>
+  <meta name="description" content="Tesseract Launcher is a Pixel-style Android home screen app with app folders, private space support, notification dots, and anonymous Kagi search. No trackers, no ads." />
+  <link rel="canonical" href="https://tesseract.sawnee.works/" />
   <meta property="og:title" content="Tesseract Launcher" />
   <meta property="og:description" content="A fast, private, Pixel-style home screen for Android." />
   <meta property="og:type" content="website" />
@@ -19,12 +20,96 @@
   <meta name="color-scheme" content="dark light" />
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="styles.css" />
+  <!--
+    When the Google Play listing is public, add these to the SoftwareApplication
+    block below (fill in the real price):
+      "installUrl": "https://play.google.com/store/apps/details?id=dev.codystamps.tesseract",
+      "offers": {
+        "@type": "Offer",
+        "price": "PRICE_HERE",
+        "priceCurrency": "USD",
+        "url": "https://play.google.com/store/apps/details?id=dev.codystamps.tesseract"
+      }
+    and change the hero badge from "Coming soon to Google Play" to a Play link.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tesseract Launcher",
+    "alternateName": "Tesseract",
+    "description": "A fast, private, Pixel-style home screen (launcher) for Android with app folders, Android 15 private space support, notification dots, widgets, app shortcuts, and anonymous Kagi search via Privacy Pass. No trackers, no ads, no data collection.",
+    "url": "https://tesseract.sawnee.works/",
+    "image": "https://tesseract.sawnee.works/assets/og-image.jpg",
+    "screenshot": "https://tesseract.sawnee.works/assets/shots/home-960.webp",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Home screen launcher",
+    "operatingSystem": "Android 12 or later",
+    "softwareVersion": "1.1.5",
+    "featureList": [
+      "Pixel-style home screen with an adaptive 5-column grid",
+      "Up to 15 home screens",
+      "App folders made by dragging one app onto another",
+      "Alphabetical app drawer with search",
+      "Android 15 private space support",
+      "Notification dots",
+      "Home-screen widgets and app shortcuts",
+      "Search with Google, DuckDuckGo, Brave Search or Kagi, with anonymous Kagi search via Privacy Pass",
+      "Backup and restore of the home screen layout"
+    ],
+    "privacyPolicy": "https://tesseract.sawnee.works/privacy/",
+    "termsOfService": "https://tesseract.sawnee.works/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sawnee Works LLC",
+      "url": "https://sawnee.works"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Sawnee Works LLC",
+      "url": "https://sawnee.works"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Tesseract Launcher collect my data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Tesseract Launcher has no servers of its own, no analytics and no ads. Your layout, folders and settings are stored only on your device. Searches go straight to the search engine you choose (Google, DuckDuckGo, Brave Search or Kagi), and the optional notification dots read notifications on the device without storing or sending them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Android versions does Tesseract Launcher support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tesseract Launcher runs on Android 12 or later. Private space support needs Android 15 or later on a device that offers private space."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I set Tesseract Launcher as my default home screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "After installing it, open Android Settings, go to Apps, then Default apps, then Home app, and choose Tesseract Launcher. The exact menu names vary a little by phone maker. You can switch back to your previous launcher the same way at any time."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav class="nav">
-    <div class="brand"><img class="logo" src="/assets/icon-192.png" alt="" width="28" height="28" /> Tesseract</div>
+    <div class="brand"><img class="logo" src="/assets/icon-192.png" alt="" width="28" height="28" /> Tesseract Launcher</div>
     <div class="nav-links">
       <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
       <a href="/privacy/">Privacy</a>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -36,10 +121,11 @@
   <header class="hero wrap">
     <div class="hero-copy">
       <img class="hero-logo" src="assets/icon-192.png" alt="Tesseract Launcher logo" width="96" height="96" />
-      <h1>Tesseract</h1>
+      <h1>Tesseract Launcher</h1>
       <p class="tagline">A fast, private home screen for Android.</p>
       <p class="lead">
-        A Pixel-style launcher with app folders, Android&nbsp;15 private space,
+        Tesseract Launcher is a Pixel-style home screen app for Android&nbsp;12 and
+        later, with app folders, Android&nbsp;15 private space,
         notification dots, and anonymous Kagi search — with no trackers, no ads,
         and nothing sent to a server.
       </p>
@@ -122,6 +208,24 @@
       </div>
     </div>
   </main>
+
+  <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">Questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Does Tesseract Launcher collect my data?</summary>
+        <p>No. Tesseract Launcher has no servers of its own, no analytics and no ads. Your layout, folders and settings are stored only on your device. Searches go straight to the search engine you choose (Google, DuckDuckGo, Brave Search or Kagi), and the optional notification dots read notifications on the device without storing or sending them. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Which Android versions does it support?</summary>
+        <p>Tesseract Launcher runs on Android&nbsp;12 or later. Private space support needs Android&nbsp;15 or later on a device that offers private space.</p>
+      </details>
+      <details>
+        <summary>How do I set it as my default home screen?</summary>
+        <p>After installing it, open Android Settings, go to <strong>Apps → Default apps → Home app</strong>, and choose Tesseract Launcher. The exact menu names vary a little by phone maker. You can switch back to your previous launcher the same way at any time.</p>
+      </details>
+    </div>
+  </section>
 
   <footer>
     <div class="wrap">
