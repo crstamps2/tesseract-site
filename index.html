@@ -20,18 +20,6 @@
   <meta name="color-scheme" content="dark light" />
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="styles.css" />
-  <!--
-    When the Google Play listing is public, add these to the SoftwareApplication
-    block below (fill in the real price):
-      "installUrl": "https://play.google.com/store/apps/details?id=dev.codystamps.tesseract",
-      "offers": {
-        "@type": "Offer",
-        "price": "PRICE_HERE",
-        "priceCurrency": "USD",
-        "url": "https://play.google.com/store/apps/details?id=dev.codystamps.tesseract"
-      }
-    and change the hero badge from "Coming soon to Google Play" to a Play link.
-  -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +34,8 @@
     "applicationSubCategory": "Home screen launcher",
     "operatingSystem": "Android 12 or later",
     "softwareVersion": "1.1.5",
+    "installUrl": "https://play.google.com/store/apps/details?id=dev.codystamps.tesseract",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=dev.codystamps.tesseract",
     "featureList": [
       "Pixel-style home screen with an adaptive 5-column grid",
       "Up to 15 home screens",
@@ -97,7 +87,7 @@
         "name": "How do I set Tesseract Launcher as my default home screen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "After installing it, open Android Settings, go to Apps, then Default apps, then Home app, and choose Tesseract Launcher. The exact menu names vary a little by phone maker. You can switch back to your previous launcher the same way at any time."
+          "text": "Install Tesseract Launcher from Google Play, then open Android Settings, go to Apps, then Default apps, then Home app, and choose Tesseract Launcher. The exact menu names vary a little by phone maker. You can switch back to your previous launcher the same way at any time."
         }
       }
     ]
@@ -129,7 +119,7 @@
         notification dots, and anonymous Kagi search — with no trackers, no ads,
         and nothing sent to a server.
       </p>
-      <span class="badge"><span class="dot"></span> Coming soon to Google Play</span>
+      <a class="badge badge-play" href="https://play.google.com/store/apps/details?id=dev.codystamps.tesseract" rel="noopener">Get it on Google Play</a>
     </div>
     <div class="hero-shot">
       <div class="phone"><img src="assets/shots/home-480.webp" srcset="assets/shots/home-480.webp 480w, assets/shots/home-960.webp 960w" sizes="(max-width: 720px) 62vw, 270px" width="480" height="1071" alt="Tesseract home screen with a clock, date widget, search bar, and an app folder in the dock" fetchpriority="high" decoding="async" /></div>
@@ -222,7 +212,7 @@
       </details>
       <details>
         <summary>How do I set it as my default home screen?</summary>
-        <p>After installing it, open Android Settings, go to <strong>Apps → Default apps → Home app</strong>, and choose Tesseract Launcher. The exact menu names vary a little by phone maker. You can switch back to your previous launcher the same way at any time.</p>
+        <p>Install Tesseract Launcher from <a href="https://play.google.com/store/apps/details?id=dev.codystamps.tesseract" rel="noopener">Google Play</a>, then open Android Settings, go to <strong>Apps → Default apps → Home app</strong>, and choose Tesseract Launcher. The exact menu names vary a little by phone maker. You can switch back to your previous launcher the same way at any time.</p>
       </details>
     </div>
   </section>
