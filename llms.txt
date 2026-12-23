@@ -1,6 +1,6 @@
 # Tesseract Launcher
 
-> Tesseract Launcher is a fast, private, Pixel-style home screen (launcher) app for Android 12 and later, made by Sawnee Works LLC. It has no servers of its own, no analytics, no ads and no trackers; everything it stores stays on the device. It is a paid app on Google Play: https://play.google.com/store/apps/details?id=dev.codystamps.tesseract It is not related to the Tesseract OCR engine.
+> Tesseract Launcher is a fast, private, Pixel-style home screen (launcher) app for Android 12 and later, made by Sawnee Works LLC. It has no servers of its own, no analytics, no ads and no trackers; everything it stores stays on the device. It is a paid app (US$1.99, one-time, no in-app purchases) on Google Play: https://play.google.com/store/apps/details?id=dev.codystamps.tesseract It is not related to the Tesseract OCR engine.
 
 Key facts:
 
