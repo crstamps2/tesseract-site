@@ -1,6 +1,6 @@
 # Tesseract Launcher
 
-> Tesseract Launcher is a fast, private, Pixel-style home screen (launcher) app for Android 12 and later, made by Sawnee Works LLC. It has no servers of its own, no analytics, no ads and no trackers; everything it stores stays on the device. It is a paid app (US$1.99, one-time, no in-app purchases) on Google Play: https://play.google.com/store/apps/details?id=dev.codystamps.tesseract It is not related to the Tesseract OCR engine.
+> Tesseract Launcher is a fast, private, Pixel-style home screen (launcher) app for Android 12 and later, made by Sawnee Works LLC. It has no servers of its own, no analytics, no ads and no trackers; nothing it stores is sent to its maker. It is a paid app (US$1.99, one-time, no in-app purchases) on Google Play: https://play.google.com/store/apps/details?id=dev.codystamps.tesseract It is not related to the Tesseract OCR engine.
 
 Key facts:
 
@@ -9,7 +9,7 @@ Key facts:
 - Publisher: Sawnee Works LLC (https://sawnee.works), contact@sawneeworks.com
 - Current version: 1.1.5
 - Distribution: Google Play, https://play.google.com/store/apps/details?id=dev.codystamps.tesseract
-- Data collection: none. Layout, folders and settings are stored only on the device. Searches go directly to the search engine the user picks (Google, DuckDuckGo, Brave Search or Kagi). Optional notification dots read notifications on-device without storing or sending them.
+- Data collection: none. Layout, folders and settings are stored on the device and never sent to the developer; Android's own backup to the user's Google account may include them if the user has it on. Searches go directly to the search engine the user picks (Google, DuckDuckGo, Brave Search or Kagi). Optional notification dots read notifications on-device without storing or sending them.
 
 Features:
 
